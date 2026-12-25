@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900">
+  <filter id="stains" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.008" numOctaves="5" seed="14" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.24  0 0 0 0 0.15  0 0 0 0 0.07  1.9 0.7 0 0 -1.12"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0 0.05  0 1.5 0 0 -0.62"/></filter>
+  <filter id="wear" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.12" numOctaves="4" seed="31" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.93  0 0 0 0 0.87  0 0 0 0 0.72  0 0 4.5 0 -2.75"/></filter>
+  <rect width="900" height="900" filter="url(#wear)" opacity="0.2"/>
+  <rect width="900" height="900" filter="url(#stains)" opacity="0.75"/>
+  <rect width="900" height="900" filter="url(#grain)" opacity="0.6"/>
+</svg>
