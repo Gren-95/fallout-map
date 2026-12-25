@@ -1,0 +1,41 @@
+name: Suggest or correct a place
+description: Something is missing, in the wrong spot, or described wrong.
+title: "Place: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Place
+      placeholder: Hoover Dam
+    validations:
+      required: true
+  - type: dropdown
+    id: title
+    attributes:
+      label: Title
+      options:
+        - "Fallout 76"
+        - "Fallout"
+        - "Fallout Tactics"
+        - "Brotherhood of Steel"
+        - "Fallout 2"
+        - "Fallout 3"
+        - "Fallout: New Vegas"
+        - "Fallout 4"
+        - "Fallout (TV series)"
+        - "Fallout: London (mod)"
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: For a new place, say where it is in the real world and how you know.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A wiki page or screenshot, if you have one.

@@ -17,7 +17,7 @@ const isWorldId = (id) => id.startsWith('london-') || id.startsWith('world-');
 const WIDE_LAYOUT = window.matchMedia('(min-width: 760px)');
 const byId = (id) => document.getElementById(id);
 const ui = {
-  svg: byId('map-svg'), status: byId('map-status'), detail: byId('detail'), panel: byId('panel'),
+  svg: byId('map-svg'), status: byId('map-status'), detail: byId('detail'), about: byId('about'), panel: byId('panel'),
   coverage: byId('coverage'), search: byId('search'), games: byId('games'), allGames: byId('all-games'), noGames: byId('no-games'),
   year: byId('year'), yearLabel: byId('year-label'), yearStops: byId('year-stops'),
   places: byId('places'), placesTitle: byId('places-title'), minorResults: byId('minor-results'),
@@ -332,7 +332,14 @@ function bindEvents() {
     if (target.dataset.visited) toggleVisited(target.dataset.visited, target.checked);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !ui.detail.hidden) closeDetail();
+    if (event.key === 'Escape' && !ui.detail.hidden && !ui.about.open) closeDetail();
+  });
+  byId('open-about').addEventListener('click', () => {
+    ui.about.showModal();
+    placeCard(ui.about);
+  });
+  ui.about.addEventListener('click', ({ target }) => {
+    if (target === ui.about || target.closest('.close')) ui.about.close(); // The dialog itself is only hit outside its text.
   });
   byId('switch-sheet').addEventListener('click', () => (isWorldOpen ? openAmerica() : openWorld()));
   byId('go-london').addEventListener('click', () => {

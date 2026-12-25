@@ -36,6 +36,7 @@
       <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
       <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
       <button type="button" id="zoom-reset">Whole map</button>
+      <button type="button" id="open-about">About</button>
       <button type="button" id="switch-sheet">Rest of the world</button>
     </div>
     <article id="detail" aria-live="polite" hidden></article>
@@ -88,6 +89,25 @@
       </footer>
     </div>
   </aside>
+
+  <dialog id="about" aria-labelledby="about-title"><div class="about-page">
+    <button type="button" class="close" aria-label="Close">&times;</button>
+    <h2 id="about-title">About this map</h2>
+    <p>A fan-made road atlas of the wasteland. It puts the places from the Fallout games and TV series where they would be on a real map.</p>
+    <h3>How to read it</h3>
+    <ul>
+      <li><strong>Badges</strong> are the main places, one style per title. A number means several places are close together.</li>
+      <li><strong>Pale badges</strong> are estimates: the games never tie them to a real spot.</li>
+      <li><strong>Small diamonds</strong> are minor places. They appear when you zoom in, and are all estimates.</li>
+      <li><strong>Golden states</strong> have at least one place you can see right now.</li>
+      <li><strong>Ticks</strong> mark where you have been. They are saved only in this browser.</li>
+    </ul>
+    <h3>Something wrong or missing?</h3>
+    <p><a href="https://github.com/Gren-95/fallout-map/issues/new/choose" target="_blank" rel="noopener">Suggest a place or a fix</a>, or <a href="https://github.com/Gren-95/fallout-map" target="_blank" rel="noopener">see the code on GitHub</a>.</p>
+    <h3>Credits</h3>
+    <p>Minor place names and positions are adapted from the <a href="https://fallout.fandom.com/wiki/Special:AllMaps" target="_blank" rel="noopener">Fallout wiki</a> (CC BY-SA). Map data comes from Natural Earth and the US Census Bureau.</p>
+    <p>Unofficial fan project, not affiliated with Bethesda. Fallout is a trademark of its owner.</p>
+  </div></dialog>
 
   <script src="vendor/d3.min.js"></script>
   <script src="vendor/topojson-client.min.js"></script>

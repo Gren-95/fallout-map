@@ -176,6 +176,23 @@ dd { margin: 0; }
 .group { margin-top: 10px; }
 .group button { display: flex; align-items: center; gap: 8px; }
 
+/* About: a larger sheet of the same paper */
+#about {
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); padding: 0; overflow: visible; color: var(--ink); background: none; border: 0;
+}
+#about::backdrop { background: #17100bb8; }
+.about-page {
+  position: relative; max-height: calc(100dvh - 40px); overflow-y: auto; padding: 34px 28px 32px;
+  background: url('../textures/grime.webp') -260px -140px, #d8c08d;
+  clip-path: polygon(0 7px, 24% 3px, 52% 8px, 77% 2px, 100% 6px, 99% 45%, 100% calc(100% - 7px), 80% 100%, 58% calc(100% - 6px), 33% 100%, 12% calc(100% - 6px), 0 100%, 1% 60%);
+}
+.about-page h2 { padding-right: 40px; font-size: 27px; }
+.about-page h3 { margin: 18px 0 4px; font: 400 18px/1.2 var(--marker-face); color: var(--grease); }
+.about-page p { margin: 8px 0; }
+.about-page li { padding: 3px 0; }
+.about-page a, .about-page strong { color: var(--grease); }
+.about-page strong { font-weight: 400; }
+
 /* Motion */
 .dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 

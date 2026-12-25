@@ -1,0 +1,19 @@
+name: Report a problem
+description: The map looks wrong or something does not work.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you clicked just before.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Android
+    validations:
+      required: true
