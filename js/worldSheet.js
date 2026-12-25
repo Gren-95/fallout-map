@@ -30,7 +30,7 @@ export async function createWorldSheet({ nodes, detail, getPadding, visited, onC
   });
 
   function renderList() {
-    renderPlaces(nodes.placesNode, WORLD_PLACES, WORLD_GROUPS, visited, selectedId);
+    renderPlaces(nodes.placesNode, WORLD_PLACES, WORLD_GROUPS, { gamesById: titlesById, visited, selectedId, openAll: true });
   }
 
   function select(id, options) {

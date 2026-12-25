@@ -159,7 +159,9 @@ function update() {
   if (!isWorldOpen) ui.coverage.textContent = coverageText;
   ui.yearLabel.textContent = state.maxYear;
   ui.placesTitle.textContent = `Places (${places.length})`;
-  renderPlaces(ui.places, places, REGIONS, state.visited, state.selectedId);
+  renderPlaces(ui.places, places, REGIONS, {
+    gamesById, visited: state.visited, selectedId: state.selectedId, openAll: Boolean(state.query.trim()),
+  });
   renderSearchResults(places.length);
 }
 
@@ -239,8 +241,10 @@ function closeDetail() {
 
 function markCurrentInList() {
   for (const button of ui.places.querySelectorAll('[data-place]')) {
-    if (button.dataset.place === state.selectedId) button.setAttribute('aria-current', 'true');
-    else button.removeAttribute('aria-current');
+    if (button.dataset.place === state.selectedId) {
+      button.setAttribute('aria-current', 'true');
+      button.closest('details').open = true;
+    } else button.removeAttribute('aria-current');
   }
 }
 
@@ -369,6 +373,8 @@ async function start() {
   ui.year.min = firstYear;
   ui.year.max = lastYear;
   ui.year.value = state.maxYear;
+  byId('first-year').textContent = firstYear;
+  byId('last-year').textContent = lastYear;
   ui.yearStops.innerHTML = GAMES.map((game) => `<option value="${game.year}"></option>`).join('');
   map = await createMap({
     geography: await loadAmerica(),

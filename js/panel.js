@@ -5,18 +5,21 @@ const escapeHtml = (text) => text.replace(/[&<>"']/g, (character) => ESCAPES[cha
 
 export function renderGames(container, games, { active, maxYear, totals, visitedCounts, territories }) {
   container.innerHTML = games.map((game) => {
-    const isLater = game.year > maxYear;
-    const progress = visitedCounts[game.id] ? `${visitedCounts[game.id]} of ${totals[game.id]} visited` : `${totals[game.id]} places`;
+    const total = totals[game.id];
+    const visited = visitedCounts[game.id];
     const [mainMap, ...addOnMaps] = territories[game.id];
-    return `<div class="game-row"><label class="game${isLater ? ' is-later' : ''}">
-      <input type="checkbox" value="${game.id}" ${active.has(game.id) ? 'checked' : ''}>
-      ${shieldIcon(game)}
-      <span class="game-name">${escapeHtml(game.name)}${game.isSpinOff ? ' <small>spin-off</small>' : ''}
-        <small>${game.year}, ${progress}</small></span>
-    </label>
-    <button type="button" class="go" data-territory="${mainMap.id}" aria-label="Go to the ${escapeHtml(game.name)} map">Go to map</button>
-    ${addOnMaps.length ? `<p class="add-ons">${addOnMaps.map(({ id, name }) => (
-    `<button type="button" data-territory="${id}">${escapeHtml(name)}</button>`)).join('')}</p>` : ''}</div>`;
+    return `<div class="game-row${game.year > maxYear ? ' is-later' : ''}" style="--game:${game.color}">
+      <label class="game">
+        <input type="checkbox" value="${game.id}" ${active.has(game.id) ? 'checked' : ''}>
+        ${shieldIcon(game)}
+        <span class="game-name">${escapeHtml(game.name)}
+          <small>${game.year}, ${visited ? `${visited} of ${total} visited` : `${total} places`}${game.isSpinOff ? ', spin-off' : ''}</small></span>
+      </label>
+      ${visited ? `<div class="progress" aria-hidden="true"><span style="width:${Math.max(2, (visited / total) * 100)}%"></span></div>` : ''}
+      <div class="game-maps">
+        <button type="button" class="go" data-territory="${mainMap.id}" aria-label="Go to the ${escapeHtml(game.name)} map">Go to map</button>
+        ${addOnMaps.map(({ id, name }) => `<button type="button" class="add-on" data-territory="${id}">${escapeHtml(name)}</button>`).join('')}
+      </div></div>`;
   }).join('');
 }
 
@@ -32,17 +35,29 @@ export function renderMinorResults(container, places, visited) {
     ${rest > 0 ? `<p class="empty">And ${rest} more. Keep typing to narrow it down.</p>` : ''}`;
 }
 
-export function renderPlaces(container, places, regions, visited, selectedId) {
+const openedRegions = new WeakMap(); // The regions the reader has open, per list. Kept while a search unfolds them all.
+
+// Regions fold. `openAll` unfolds them for a search or a short list; otherwise the reader's own choice is kept.
+export function renderPlaces(container, places, regions, { gamesById, visited, selectedId, openAll }) {
+  const isSearchResult = container.querySelector('details[data-auto], .empty');
+  if (!isSearchResult) {
+    openedRegions.set(container, new Set([...container.querySelectorAll('details[open]')].map((node) => node.dataset.region)));
+  }
   if (!places.length) {
     container.innerHTML = '<p class="empty">No places match. Try a shorter search, or turn more titles on.</p>';
     return;
   }
-  const byRegion = groupByTerritory(places, regions);
-  container.innerHTML = [...byRegion].map(([regionId, items]) => `
-    <h3>${escapeHtml(regions[regionId].name)}</h3>
+  const opened = openedRegions.get(container);
+  container.innerHTML = [...groupByTerritory(places, regions)].map(([regionId, items]) => {
+    const isOpen = openAll || opened.has(regionId) || items.some((place) => place.id === selectedId);
+    const visitedCount = items.filter((place) => visited.has(place.id)).length;
+    return `<details data-region="${regionId}" ${isOpen ? 'open' : ''} ${openAll ? 'data-auto' : ''}>
+    <summary>${shieldIcon(gamesById.get(regions[regionId].game))}<h3>${escapeHtml(regions[regionId].name)}</h3>
+      <span class="region-count">${visitedCount ? `${visitedCount} of ` : ''}${items.length}</span></summary>
     <ul>${items.map((place) => `<li><button type="button" data-place="${place.id}"
       ${place.id === selectedId ? 'aria-current="true"' : ''}>${escapeHtml(place.name)}${
-  visited.has(place.id) ? ' <span class="visited-mark">visited</span>' : ''}</button></li>`).join('')}</ul>`).join('');
+  visited.has(place.id) ? ' <span class="visited-mark">visited</span>' : ''}</button></li>`).join('')}</ul></details>`;
+  }).join('');
 }
 
 function linkMarkup(baseUrl, title, siteName) {

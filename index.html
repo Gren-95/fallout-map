@@ -3,17 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wasteland Road Atlas: where the Fallout games take place</title>
-  <meta name="description" content="A fan-made map of the United States showing where the Fallout games and TV series take place, plus notes on the rest of the world.">
+  <title>Fallout map of America: games and TV show | Wasteland Road Atlas</title>
+  <meta name="description" content="Interactive Fallout map: see where Fallout 1 to 4, New Vegas, 76 and the TV show take place on a real map of America. Search, filter and tick off places.">
+  <link rel="canonical" href="https://gren-95.github.io/fallout-map/">
+  <meta name="theme-color" content="#17100b">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wasteland Road Atlas">
-  <meta property="og:description" content="A fan-made map of the United States showing where the Fallout games and TV series take place, plus notes on the rest of the world.">
+  <meta property="og:site_name" content="Wasteland Road Atlas">
+  <meta property="og:title" content="Fallout map of America: games and TV show">
+  <meta property="og:description" content="Interactive Fallout map: see where Fallout 1 to 4, New Vegas, 76 and the TV show take place on a real map of America. Search, filter and tick off places.">
   <meta property="og:url" content="https://gren-95.github.io/fallout-map/">
   <meta property="og:image" content="https://gren-95.github.io/fallout-map/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A weathered paper map of the United States covered in road-sign badges.">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Wasteland Road Atlas",
+    "alternateName": "Fallout map of America",
+    "url": "https://gren-95.github.io/fallout-map/",
+    "image": "https://gren-95.github.io/fallout-map/preview.jpg",
+    "description": "Interactive Fallout map: see where Fallout 1 to 4, New Vegas, 76 and the TV show take place on a real map of America. Search, filter and tick off places.",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    },
+    "about": [
+      {
+        "@type": "VideoGame",
+        "name": "Fallout 76"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Fallout"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Fallout Tactics"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Brotherhood of Steel"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Fallout 2"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Fallout 3"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Fallout: New Vegas"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Fallout 4"
+      },
+      {
+        "@type": "TVSeries",
+        "name": "Fallout"
+      }
+    ]
+  }
+  </script>
+  <link rel="apple-touch-icon" href="touchIcon.png">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,6 +94,24 @@
       <canvas class="dust" id="world-dust" aria-hidden="true"></canvas>
       <svg class="map-svg" id="world-svg" role="group" aria-label="Notes on Europe and Asia"></svg>
     </div>
+    <noscript>
+      <style>#map-status { display: none; }</style>
+      <div class="no-script">
+        <h2>Where the Fallout games take place</h2>
+        <p>The interactive map needs JavaScript. These are the areas on it:</p>
+        <ul>
+          <li><strong>Fallout 76</strong> (set in 2102): Appalachia, The Pitt, Atlantic City</li>
+          <li><strong>Fallout</strong> (set in 2161): Southern California</li>
+          <li><strong>Fallout Tactics</strong> (set in 2197): The Midwest</li>
+          <li><strong>Brotherhood of Steel</strong> (set in 2208): Texas</li>
+          <li><strong>Fallout 2</strong> (set in 2241): Northern California, Pacific Ocean</li>
+          <li><strong>Fallout 3</strong> (set in 2277): Capital Wasteland, Point Lookout, The Pitt, Anchorage</li>
+          <li><strong>Fallout: New Vegas</strong> (set in 2281): Mojave Wasteland, Zion Canyon, Big MT, Sierra Madre, The Divide</li>
+          <li><strong>Fallout 4</strong> (set in 2287): The Commonwealth, Far Harbor, Nuka-World</li>
+          <li><strong>Fallout (TV series)</strong> (set in 2296): Los Angeles, New Vegas (series)</li>
+        </ul>
+      </div>
+    </noscript>
     <p id="map-status" role="status">Unfolding the map…</p>
     <div class="zoom-controls">
       <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
@@ -64,14 +145,14 @@
       <label class="field" for="year">Show titles set up to <output id="year-label" for="year"></output></label>
       <input id="year" type="range" list="year-stops">
       <datalist id="year-stops"></datalist>
+      <p class="year-ends" aria-hidden="true"><span id="first-year"></span><span id="last-year"></span></p>
 
       <h2 id="places-title">Places</h2>
       <div class="places" id="places"></div>
       <div id="minor-results" hidden></div>
 
       <footer>
-        <p>A pale badge means the location is an estimate: the games never tie it to a real spot. Zoom in to see small diamonds for the minor places, all of them estimates taken from the in-game maps.</p>
-        <p>Unofficial fan project, not affiliated with Bethesda. Map data from Natural Earth and the US Census Bureau.</p>
+        <p>Unofficial fan project, not affiliated with Bethesda. The About button explains the badges and lists the credits.</p>
       </footer>
     </div>
     <div class="panel-body" id="world-panel" hidden>
