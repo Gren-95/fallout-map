@@ -120,15 +120,16 @@
       <button type="button" id="open-about">About</button>
       <button type="button" id="switch-sheet">Rest of the world</button>
     </div>
-    <article id="detail" aria-live="polite" hidden></article>
+    <div class="card-shadow"><article id="detail" aria-live="polite" hidden></article></div>
   </main>
 
   <aside id="panel" aria-label="Filters and places">
-    <header class="sign">
+    <div class="sign-shadow"><header class="sign">
       <svg class="starburst" viewBox="-40 -40 80 80" aria-hidden="true"><path d="M-1.1,-4.9L0.0,-38.0L1.1,-4.9ZM0.8,-4.9L5.7,-13.9L2.9,-4.1ZM2.7,-4.2L18.4,-18.4L4.2,-2.7ZM4.1,-2.9L13.9,-5.7L4.9,-0.8ZM4.9,-1.1L38.0,-0.0L4.9,1.1ZM4.9,0.8L13.9,5.7L4.1,2.9ZM4.2,2.7L18.4,18.4L2.7,4.2ZM2.9,4.1L5.7,13.9L0.8,4.9ZM1.1,4.9L0.0,38.0L-1.1,4.9ZM-0.8,4.9L-5.7,13.9L-2.9,4.1ZM-2.7,4.2L-18.4,18.4L-4.2,2.7ZM-4.1,2.9L-13.9,5.7L-4.9,0.8ZM-4.9,1.1L-38.0,0.0L-4.9,-1.1ZM-4.9,-0.8L-13.9,-5.7L-4.1,-2.9ZM-4.2,-2.7L-18.4,-18.4L-2.7,-4.2ZM-2.9,-4.1L-5.7,-13.9L-0.8,-4.9Z"/><circle r="6"/></svg>
       <h1>Wasteland Road Atlas</h1>
       <p id="coverage"></p>
-    </header>
+    </header></div>
+    <div class="paper-shadow">
     <div class="panel-body" id="america-panel">
       <label class="field" for="search">Find a place</label>
       <input id="search" type="search" placeholder="Hoover Dam, Coyote Den" autocomplete="off">
@@ -168,6 +169,7 @@
         <p>Country borders are modern. The Thames is drawn by hand.</p>
         <p>Unofficial fan project, not affiliated with Bethesda or Team FOLON. Map data from Natural Earth.</p>
       </footer>
+    </div>
     </div>
   </aside>
 
