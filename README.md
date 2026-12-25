@@ -100,6 +100,10 @@ The easy way: [suggest it with this form](https://github.com/Gren-95/fallout-map
 
 To do it yourself, add a row to `data/locations.js` and its article titles to `data/links.js`. `npm test` tells you if something is missing.
 
+## Support
+
+If you enjoy this map, you can [donate with PayPal](https://paypal.me/gren9559).
+
 ## Credits
 
 Names and positions of the minor places in `data/markers/` were adapted from the marker data of the [Fallout Wiki](https://fallout.fandom.com/wiki/Special:AllMaps), whose text is under CC BY-SA. Positions were refitted onto the real map.
