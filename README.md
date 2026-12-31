@@ -18,7 +18,7 @@ There is a second map of Europe and Asia under the first one. Click its edge to 
 
 ## What is on the map
 
-| | Title | Set in | Areas | Main places | Minor places |
+| Badge | Title | Set in | Areas | Main places | Minor places |
 |:---:|---|:---:|---|:---:|:---:|
 | <img src="docs/badges/fo76.svg" width="36" alt=""> | **Fallout 76** | 2102 | Appalachia, The Pitt, Atlantic City | 29 | 369 |
 | <img src="docs/badges/fo1.svg" width="36" alt=""> | **Fallout** | 2161 | Southern California | 12 |  |
