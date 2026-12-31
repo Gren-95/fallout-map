@@ -134,6 +134,7 @@
       <label class="field" for="search">Find a place</label>
       <input id="search" type="search" placeholder="Hoover Dam, Coyote Den" autocomplete="off">
 
+      <div id="filters">
       <fieldset>
         <legend>Games and show</legend>
         <div class="show-games">
@@ -147,10 +148,13 @@
       <input id="year" type="range" list="year-stops">
       <datalist id="year-stops"></datalist>
       <p class="year-ends" aria-hidden="true"><span id="first-year"></span><span id="last-year"></span></p>
+      </div>
 
-      <h2 id="places-title">Places</h2>
-      <div class="places" id="places"></div>
-      <div id="minor-results" hidden></div>
+      <div id="results">
+        <h2 id="places-title">Places</h2>
+        <div class="places" id="places"></div>
+        <div id="minor-results" hidden></div>
+      </div>
 
       <footer>
         <p>Unofficial fan project, not affiliated with Bethesda. The About button explains the badges and lists the credits.</p>

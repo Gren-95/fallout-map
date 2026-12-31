@@ -111,6 +111,7 @@ button { cursor: pointer; }
 .field, legend { display: block; padding: 0; font-size: 17px; }
 #search::placeholder { color: var(--faded-ink); opacity: 1; }
 fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+#results { margin-bottom: 18px; }
 input[type='checkbox'] { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; background: #ecdcb080; border: 2px solid var(--ink); border-radius: 3px 2px 4px 2px; cursor: pointer; }
 input[type='checkbox']:checked {
   position: relative;

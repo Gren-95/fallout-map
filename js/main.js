@@ -21,6 +21,7 @@ const ui = {
   coverage: byId('coverage'), search: byId('search'), games: byId('games'), allGames: byId('all-games'), noGames: byId('no-games'),
   year: byId('year'), yearLabel: byId('year-label'), yearStops: byId('year-stops'),
   places: byId('places'), placesTitle: byId('places-title'), minorResults: byId('minor-results'),
+  results: byId('results'), filters: byId('filters'),
 };
 
 const gamesById = new Map(GAMES.map((game) => [game.id, game]));
@@ -163,6 +164,13 @@ function update() {
     gamesById, visited: state.visited, selectedId: state.selectedId, openAll: Boolean(state.query.trim()),
   });
   renderSearchResults(places.length);
+  placeResults();
+}
+
+// While searching, results sit right under the search box. Otherwise the filters come first.
+function placeResults() {
+  if (state.query.trim()) ui.filters.before(ui.results);
+  else ui.filters.after(ui.results);
 }
 
 function renderSearchResults(mainCount) {
